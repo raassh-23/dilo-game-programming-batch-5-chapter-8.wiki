@@ -4,6 +4,7 @@
 |3-12-2021|v.0.1|Rauf|Initial Document|
 |27-12-2021|v0.2|Rauf|Add Introduction|
 |27-12-2021|v0.3|Rauf|Add Technical Overview|
+|28-12-2021|v0.4|Rauf|Add Technical Feature|
 
 
 # Table of Content
@@ -20,8 +21,9 @@
     * [Technical Code](#Technical-Code)
         * [Technical Specification](#Technical-Specification)
 * [Technical Feature](#Technical-Feature)
-    * [Feature A](#Feature-A)
-    * [Feature B](#Feature-B)
+    * [Auto Collect](#Auto-Collect)
+    * [Achievement](#Achievement)
+    * [Load System](#Load-System)
 * [Technical Design](#Technical-Design)
     * [System Architecture](#System-Architecture)
     * [Class Diagram](#Class-Diagram)
@@ -84,9 +86,41 @@ Game ini akan dibuat dengan menggunakan game engine Unity.
 
 
 # Technical Feature
-## Feature A
+## Auto Collect
+Pada game ini, akan terdapat auto collect gold sehingga player dapat bermain sambil melakukan hal lain.
 
-## Feature B
+### Implementation 1
+Membuat counter yang akan ditambah nilainya dengan deltaTime setiap update pada Game Manager. Jika nilai counter sudah lebih dari satu, maka method yang akan menghitung output resource lalu menambahkan gold dipanggil dan counter direset.
+
+### Implementation 2
+Mnggunakan Coroutine yang akan melakukan infinite loop. Di dalam infinite loop tersebut, coroutine akan mereturn waitForSecond dan memanggil method yang akan menghitung output resource lalu menambahkan gold.
+
+### Selected Implementation
+Implementasi menggunakan update dipilih karena lebih mudah dan umum diimplementasikan.
+
+## Achievement
+Game ini memiliki achievement untuk meningkatkan waktu bermain player dengan menyediakan tantangan yang dapat diselesaikan.
+
+### Implementation 1
+Mengecek kondisi achievement di setiap kelas yang berpotensi untuk membuka suatu achievement seperti ketika menambahkan gold atau membuka resource. Jika sudah terpenuhi, maka akan menampilkan achievement tersebut
+
+### Implementation 2
+Membuat Achievement Controller yang memiliki method untuk mengecek apakah suatu kondisi achievement dan menampilkan achievement tersebut jika sudah terpenuhi. Method ini bisa dipanggil di kelas lain yang berpotensi untuk membuka suatu achievement
+
+### Selected Implementation
+Implementasi menggunakan Achievement Controller dipilih untuk memudahkan maintenance ke depannya. Apabila ada penambahan seperti perubahan atau pengurangan achievement, yang perlu diubah hanyalah Achievement Controller dan kelas yang bersangkutan saja.
+
+## Load System
+Game ini akan menyediakan penyimpanan untuk player sehingga player dapat menutup dan menjalankan kembali permainan tanpa mengulang dari awal.
+
+### Implementation 1
+Menggunakan PlayerPrefs untuk menyimpan secara lokal string json yang akan berisikan data pemain.
+
+### Implementation 2
+Menggunakan Firebase untuk menyimpan string json yang akan berisikan data pemain di cloud.
+
+### Selected Implementation
+Kedua solusi diimplementasikan karena memiliki keuntungannya masing-masing. Penyimpanan di lokal bisa dilakukan secara offline tetapi data bisa terhapus apabila device player direset. Penyimpanan di cloud dapat tetap menyimpan data pemain meskipun device tereset tetapi hanya bisa dilakukan jika pemain online.
 
 
 # Technical Design
