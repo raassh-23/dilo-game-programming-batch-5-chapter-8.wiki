@@ -6,6 +6,7 @@
 |27-12-2021|v0.3|Rauf|Add Technical Overview|
 |28-12-2021|v0.4|Rauf|Add Technical Feature|
 |28-12-2021|v0.5|Rauf|Add Technical Design|
+|29-12-2021|v0.6|Rauf|Add Administrative Data|
 
 # Table of Content
 * [Content version history](#Content-version-history)
@@ -28,9 +29,7 @@
     * [Class Diagram](#Class-Diagram)
     * [Activity Diagram](#Activity-Diagram)
 * [Administrative Data](#Administrative-Data)
-    * [Server](#Server)
-    * [Database](#Database)
-    * [Other](#Other)
+    * [Firebase](#Firebase)
 * [Reusable Codes](#Reusable-Codes)
     * [FB Module](#FB-Module)
     * [Blablabla Module](#Blablabla-Module)
@@ -133,11 +132,14 @@ Berikut adalah activity diagram pada game ini:
 
 
 # Administrative Data
-## Server
-
-## Database
-
-## Other
+## Firebase
+|Item|Value|Note|
+|----|-----|----|
+|Firebase Account|muh.nur.abdurrauf@gmail.com|Owner of firebase project|
+|Project Name|Dilo-Incremental-Game|Name for the project|
+|Project ID|dilo-incremental-game-5dbab|ID for the project|
+|Package Name|com.raassh.incrementalgame|Package for app|
+|App ID|1:150569611063:android:5435e9fb5e51308f7474b2|ID for the app|
 
 
 # Reusable Codes
