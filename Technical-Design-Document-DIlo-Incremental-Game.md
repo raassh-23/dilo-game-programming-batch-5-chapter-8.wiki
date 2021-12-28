@@ -5,7 +5,7 @@
 |27-12-2021|v0.2|Rauf|Add Introduction|
 |27-12-2021|v0.3|Rauf|Add Technical Overview|
 |28-12-2021|v0.4|Rauf|Add Technical Feature|
-
+|28-12-2021|v0.5|Rauf|Add Technical Design|
 
 # Table of Content
 * [Content version history](#Content-version-history)
@@ -25,9 +25,8 @@
     * [Achievement](#Achievement)
     * [Load System](#Load-System)
 * [Technical Design](#Technical-Design)
-    * [System Architecture](#System-Architecture)
     * [Class Diagram](#Class-Diagram)
-    * [Database Diagram](#Database-Diagram)
+    * [Activity Diagram](#Activity-Diagram)
 * [Administrative Data](#Administrative-Data)
     * [Server](#Server)
     * [Database](#Database)
@@ -124,11 +123,13 @@ Kedua solusi diimplementasikan karena memiliki keuntungannya masing-masing. Peny
 
 
 # Technical Design
-## System Architecture
-
 ## Class Diagram
+Berikut adalah class diagram pada game ini:
+![Class Diagram](https://raw.githubusercontent.com/raassh-23/dilo-game-programming-batch-5-chapter-8/cloud/Diagram/Class%20Diagram.jpg)
 
-## Database Diagram
+## Activity Diagram
+Berikut adalah activity diagram pada game ini:
+![Activity Diagram](https://raw.githubusercontent.com/raassh-23/dilo-game-programming-batch-5-chapter-8/cloud/Diagram/Activity%20Diagram.jpg)
 
 
 # Administrative Data
