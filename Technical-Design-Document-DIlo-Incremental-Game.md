@@ -7,6 +7,7 @@
 |28-12-2021|v0.4|Rauf|Add Technical Feature|
 |28-12-2021|v0.5|Rauf|Add Technical Design|
 |29-12-2021|v0.6|Rauf|Add Administrative Data|
+|29-12-2021|v0.7|Rauf|Add Reusable Code|
 
 # Table of Content
 * [Content version history](#Content-version-history)
@@ -31,9 +32,8 @@
 * [Administrative Data](#Administrative-Data)
     * [Firebase](#Firebase)
 * [Reusable Codes](#Reusable-Codes)
-    * [FB Module](#FB-Module)
-    * [Blablabla Module](#Blablabla-Module)
-* [Other Notes](#Other-Notes)
+    * [User Data Module](#User-Data-Module)
+    * [Analytics Module](#Analytics-Module)
 
 
 # Introduction
@@ -143,10 +143,20 @@ Berikut adalah activity diagram pada game ini:
 
 
 # Reusable Codes
-## FB Module
+## User Data Module
+### Description
+Modul ini digunakan untuk menyimpan dan memuat kembali data pemain. Data pemain dapat disimpan di local dengan menggunakan PlayerPrefs ataupun di cloud dengan menggunakan Firebase Storage. Dalam game ini, data yang disimpan adalah jumlah gold dan resource. Data tersebut kemudian disimpan dalam bentuk string JSON dan nantinya akan dilakukan parsing ketika memuat data.
 
-## Blablabla Module
+Modul ini terdiri dari `UserDataManager.cs` dan `UserProgressData.cs`.
 
+### How To Use
+Pastikan Firebase SDK sudah terimport pada proyek game. Deklarasikan data yang akan disimpan di kelas `UserProgressData.cs` dan pastikan semua progress disimpan di objek kelas tersebut yang ada di `UserDataManager.cs`. Kemudian Game Manager atau kelas lainnya dapat memanggil method `Save` untuk menyimpan data ketika diperlukan. Untuk memuat data user, dapat menggunakan `LoadFromCloud` untuk memuat dari cloud ataupun `LoadFromLocal` untuk memuat dari local storage.
 
-# Other Notes
+## Analytics Module
+### Description
+Modul ini digunakan untuk menyimpan data analitik ke Firebase Analytics. Data tersebut dapat berupa event seperti ketika player melakukan unlock resource ataupun user properties seperti jumlah gold player. Data tersebut dapat dilakukan analisis oleh developer untuk mendapatkan insight tentang game dan player.
 
+Modul ini terdiri dari `AnalyticsManager.cs`.
+
+### How To Use
+Sama seperti User Data Module, pastikan Firebase SDK sudah terimport. Untuk menyimpan user properties, hanya perlu memanggil `SetUserProperties` dengan parameter yang diinginkan. Untuk menyimpan event, ada beberapa cara yang bisa dilakukan. Cara pertama dengan mendeklarasikan method untuk menyimpan masing-masing event yang ada terlebih dahulu di `AnalyticsManager.cs` seperti di game ini kemudian memanggil method-method tersebut jika diperlukan. Cara kedua adalah mengubah method `LogEvent` menjadi public dan memanggil langsung method tersebut di kelas lain.
