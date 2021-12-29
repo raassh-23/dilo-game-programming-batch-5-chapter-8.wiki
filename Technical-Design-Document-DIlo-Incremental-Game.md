@@ -8,6 +8,7 @@
 |28-12-2021|v0.5|Rauf|Add Technical Design|
 |29-12-2021|v0.6|Rauf|Add Administrative Data|
 |29-12-2021|v0.7|Rauf|Add Reusable Code|
+|29-12-2021|v0.8|Rauf|Fix Unity Version|
 
 # Table of Content
 * [Content version history](#Content-version-history)
@@ -64,7 +65,7 @@ RAM: 512 MB
 |Users|Tool|Use|
 |-----|----|---|
 |Prog|Java SDK|jdk_v1.8.0 and jre_v1.8.0|
-|Prog|Unity|Ver 2018.3.6f1|
+|Prog|Unity|Ver 2018.3.3f1|
 
 ## Engines & Middleware
 Game ini akan dibuat dengan menggunakan game engine Unity.
